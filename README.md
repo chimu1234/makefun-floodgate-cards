@@ -1,4 +1,4 @@
-# Floodgate: every card raises the river — flood a bank to score double as it drowns. 44 cards, 4 suits, 5 rivals, 3 banks that wash away
+# Floodgate: every card raises the river — flood a bank to score double as it drowns and the board shrinks 3 → 2 → 1
 
 [![Bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
 [![Rank](https://make.fun/badge/best-card-game-20261218-0000/chimu1234/makefun-floodgate-cards/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
@@ -38,7 +38,7 @@ game/
     render-table.js     battle table: both hands, tide forecast, intent pill
     screens.js          title + ladder, draft, codex, win/loss, victory
     main.js             flow control, input, event juice, ?shot= seeder
-screenshots/            1-battle (cover), 2-title, 3-draft, 4-victory
+screenshots/            1-battle (cover), 2-draft, 3-loss, 4-victory
 main.ts                 hand-in program: copies game/ + screenshots/, writes dossier.json
 vendor/makefun-game.ts  the kit library, unchanged
 serve.ts                local static server for playtesting
