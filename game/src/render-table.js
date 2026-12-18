@@ -43,6 +43,9 @@
 
   function bankColumn(m, bi, ui) {
     var bank = m.banks[bi];
+    // Anticipation staging: the bank about to drown pulses before the flood,
+    // so the stack-it-or-dam-it decision reads first at any size.
+    var doomed = !bank.flooded && FG.lowestDryBank(m) === bi && FG.cardsUntilFlood(m) <= 2;
     var pp = FG.bankPower(m, 'player', bi), fp = FG.bankPower(m, 'foe', bi);
     var foeCards = bank.foe.map(function (inst) {
       return FG.instCardHtml(m, 'foe', inst, bi, { size: 'bank' });
@@ -56,9 +59,12 @@
     var verdict = bank.flooded ? 'UNDER WATER'
       : pp > fp ? 'YOU LEAD +' + (pp - fp) : fp > pp ? 'RIVAL LEADS +' + (fp - pp) : 'TIED';
     return '<section class="bank bank-' + bi + (bank.flooded ? ' flooded' : '') +
+      (doomed ? ' doomed' : '') +
       (ui.selectedInst && !bank.flooded ? ' targetable' : '') + '" data-bank="' + bi + '">' +
       '<header><div class="bank-name">' + bank.name + '</div>' +
-      '<div class="bank-sub">' + (bank.flooded ? 'gone for this match' : bank.sub) + '</div></header>' +
+      '<div class="bank-sub">' + (bank.flooded ? 'gone for this match'
+        : doomed ? '\u224B FLOODS IN ' + FG.cardsUntilFlood(m) + ' \u2014 scores \u00D72, then gone'
+        : bank.sub) + '</div></header>' +
       '<div class="bank-row foe-row">' + foeCards + '</div>' +
       '<div class="bank-vs"><span class="vs-foe">' + fp + '</span>' +
       '<span class="vs-verdict">' + verdict + '</span>' +
@@ -110,7 +116,9 @@
     return '<div class="battle">' +
       '<div class="top-bar">' +
         '<div class="rival-id"><div class="portrait" style="--suit:' + rival.color + '">' + rival.face + '</div>' +
-        '<div><div class="rival-name">' + FG.esc(rival.name) + '</div>' +
+        '<div><div class="rival-name">' + FG.esc(rival.name) +
+        ' <span class="rival-step">RIVAL ' + (FG.RIVALS.indexOf(rival) + 1) +
+        ' OF ' + FG.RIVALS.length + '</span></div>' +
         '<div class="rival-title">' + FG.esc(rival.title) + '</div></div>' +
         lifeBar(m.foe, 'foe-life') + '</div>' +
         '<div class="top-spacer"></div>' + tideGauge(m) +

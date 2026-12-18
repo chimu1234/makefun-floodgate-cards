@@ -311,8 +311,9 @@
     if (kind === 'victory' || kind === 'loss') {
       m.winner = kind === 'victory' ? 'player' : 'foe';
       m.endReason = kind === 'victory' ? 'A life total hit zero.' : 'Every bank is under water.';
+      m.banks[0].flooded = true; m.banks[1].flooded = true; // board shrank 3 -> 1
       if (kind === 'victory') { campaign.wins = 5; m.foe.life = 0; }
-      else { m.player.life = 0; }
+      else { m.player.life = 0; m.banks[2].flooded = true; }
       ui.screen = 'end';
     } else ui.screen = 'battle';
     render();

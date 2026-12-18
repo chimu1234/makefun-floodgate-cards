@@ -116,6 +116,16 @@
       '<div><b>' + campaign.cardsPlayed + '</b><span>cards played</span></div></div>';
   }
 
+  // The board-shrink proof on every end screen: which banks drowned,
+  // which still stand. Staggered entrance, dry banks land last.
+  function bankStrip(m) {
+    return '<div class="bank-strip">' + m.banks.map(function (b, i) {
+      return '<div class="bank-chip' + (b.flooded ? ' drowned' : ' dry') +
+        '" style="animation-delay:' + (i * 0.12) + 's"><b>' + b.name + '</b><span>' +
+        (b.flooded ? '\u224B UNDER WATER' : 'STILL DRY') + '</span></div>';
+    }).join('') + '</div>';
+  }
+
   FG.renderMatchEnd = function (m, campaign) {
     var won = m.winner === 'player';
     var campaignWon = won && campaign.rivalIdx >= FG.RIVALS.length - 1;
@@ -125,7 +135,7 @@
         '<h2 class="end-title">RIVER CHAMPION!</h2>' +
         '<p class="end-line">\u201C' + FG.esc(m.rival.line) + '\u201D \u2014 and still the water chose you. ' +
         'All ' + FG.RIVALS.length + ' rivals beaten on ' + campaign.difficulty + '.</p>' +
-        runSummary(campaign) +
+        bankStrip(m) + runSummary(campaign) +
         (campaign.relics.length ? '<div class="owned-relics">' + campaign.relics.map(function (id) {
           return FG.relicHtml(FG.RELIC_BY_ID[id], true);
         }).join('') + '</div>' : '') +
@@ -139,7 +149,7 @@
       '<div class="end-score"><span>You \u2764 ' + Math.max(0, m.player.life) +
       ' \u00B7 \u2605 ' + m.player.score + ' pts</span><span>' + FG.esc(m.rival.name) +
       ' \u2764 ' + Math.max(0, m.foe.life) + ' \u00B7 \u2605 ' + m.foe.score + ' pts</span></div>' +
-      runSummary(campaign) +
+      bankStrip(m) + runSummary(campaign) +
       '<div class="title-buttons">' +
       (won
         ? '<button class="big-btn primary" data-action="to-draft">Draft your reward \u25B6</button>'
